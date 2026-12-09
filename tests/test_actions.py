@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from decimal import Decimal
 import json
 
@@ -18,7 +18,6 @@ from backend.app.entities import (
     CollectionAction,
     Customer,
     Invoice,
-    Payment,
     RiskPrediction,
 )
 
