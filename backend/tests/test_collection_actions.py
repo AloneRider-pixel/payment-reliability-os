@@ -1,6 +1,5 @@
 from datetime import date
 from decimal import Decimal
-from types import SimpleNamespace
 
 from backend.app import actions
 from backend.app.entities import CollectionAction, Invoice, Payment, RiskPrediction

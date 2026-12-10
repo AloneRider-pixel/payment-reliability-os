@@ -5,7 +5,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.entities import CollectionAction, Customer, Invoice, RiskPrediction
-from backend.app.ml import predict_invoice_risk_with_active_model
 
 
 ACTION_VERSION = "action-v0.1"

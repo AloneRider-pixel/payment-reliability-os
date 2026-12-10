@@ -16,7 +16,7 @@ from backend.app.actions import (
     list_collection_actions,
     update_collection_action_status,
 )
-from backend.app.scheduler import recent_job_runs, run_scheduled_jobs
+from backend.app.scheduler import recent_job_runs
 from backend.app.entities import (
     Business,
     Customer,
@@ -36,7 +36,7 @@ from backend.app.ml import (
     rollback_active_model,
     train_business_model,
 )
-from backend.app.scoring import MODEL_VERSION, predict_invoice_risk, score_buyer
+from backend.app.scoring import predict_invoice_risk, score_buyer
 
 db.init_db()
 
@@ -204,7 +204,7 @@ def risk_invoice_endpoint(payload: InvoiceInput):
 @app.post("/risk/analyze/{invoice_id}", response_model=InvoiceRiskResponse)
 def analyze_invoice(invoice_id: int, db: Session = Depends(get_db)):
     try:
-        payload = invoice_input(db, invoice_id)
+        invoice_input(db, invoice_id)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
